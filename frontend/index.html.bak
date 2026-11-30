@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Garage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almendra+SC&family=Metamorphous&family=Lora:wght@500;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#bd8505;
+  --cream:#f6efb4;
+  --grey:#bdbdbd;
+  --panel:rgba(110,110,110,.92);
+  --w:1440px;
+}
+html{scroll-behavior:auto}
+.page.off{display:none}
+.catalog:not(.catalog-flow) .next{display:none}
+.backbar{grid-column:1/-1;justify-self:start;border:1px solid #111;color:#111;border-radius:10px;padding:10px 18px;font-family:'Metamorphous',serif;font-size:20px;font-weight:700;background:#fff;cursor:pointer}
+.backbar:hover{background:var(--gold);color:#000}
+body{background:#f5f5f5;font-family:'Lora',serif;color:#fff;display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}
+a{color:inherit;text-decoration:none}
+.page{position:relative;width:min(100%,var(--w));overflow:hidden;background:#000 center/cover no-repeat}
+
+/* ---------- HOME ---------- */
+.hero{height:880px;background-image:url('img/bg/home.jpg')}
+.topbar{position:absolute;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:28px 24px}
+.burger{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;gap:9px;width:44px}
+.burger span{height:3px;background:#fff;display:block}
+.topnav{display:flex;gap:28px;font-family:'Metamorphous',serif;font-size:22px;letter-spacing:1px}
+.topnav a:hover{color:var(--gold)}
+
+.spec-box,.hours-box{position:absolute;top:120px;border:1px solid #fff;font-family:'Marcellus',serif;letter-spacing:2px;font-size:20px}
+.spec-box{left:0;width:180px;padding:12px 14px;line-height:1.3}
+.spec-box i{font-style:normal;opacity:.6;padding:0 4px}
+.spec-box a{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.6);margin:12px -14px 0;padding:12px 14px 0}
+.hours-box{right:16px;width:196px;padding:18px 8px;text-align:center}
+.hours-box strong{display:block;font-weight:400;font-size:36px;border-bottom:1px solid rgba(255,255,255,.7);padding-bottom:10px;margin-bottom:10px}
+
+.hero-title{position:absolute;top:110px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  font-family:'Almendra SC',serif;font-size:56px;color:#d9d9d9;text-shadow:0 0 0 var(--cream);-webkit-text-stroke:1px var(--cream);letter-spacing:2px}
+.hero-text{position:absolute;top:218px;left:50%;transform:translateX(-50%);width:880px;text-align:center;
+  font-family:'Metamorphous',serif;font-size:24px;line-height:1.1;color:var(--cream);font-weight:700}
+
+.cat-tile{position:absolute;width:165px;height:132px;display:block;text-align:center;box-shadow:12px 12px 0 rgba(0,0,0,.35);transition:transform .2s}
+.cat-tile:hover{transform:translateY(-4px)}
+.cat-tile.gold{background:var(--gold)}
+.cat-tile.grey{background:var(--grey)}
+.cat-tile img{width:92px;height:92px;object-fit:contain;margin-top:8px}
+.cat-tile .arrow{position:absolute;top:2px;right:10px;font-size:40px;color:#000;line-height:1}
+.cat-tile b{position:absolute;left:0;right:0;bottom:2px;color:#111;font-size:21px}
+.t-left-1{left:80px;top:410px}.t-left-2{left:80px;top:588px}
+.t-right-1{right:140px;top:410px}.t-right-2{right:140px;top:588px}
+
+/* ---------- SIDE MENU ---------- */
+.sidemenu{position:fixed;left:0;top:0;height:100vh;width:270px;background:rgba(45,45,45,.97);padding:60px 24px;
+  display:flex;flex-direction:column;gap:26px;font-family:'Metamorphous',serif;font-size:22px;
+  transform:translateX(-100%);transition:transform .3s;z-index:20;border-right:2px solid var(--gold)}
+.sidemenu.open{transform:none}
+.sidemenu a:hover{color:var(--gold)}
+.sidemenu .close-side{position:absolute;top:16px;right:18px;background:none;border:none;color:#fff;font-size:30px;cursor:pointer}
+
+/* ---------- CATALOG ---------- */
+.catalog{height:880px;background-image:url('img/bg/coil.jpg')}
+.catalog::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.back{position:absolute;top:8px;left:0;z-index:2;border:1px solid #fff;border-radius:10px;padding:10px 18px;
+  font-family:'Metamorphous',serif;font-size:22px;font-weight:700}
+.frame{position:absolute;z-index:2;left:24px;right:36px;top:80px;height:620px;border:3px solid #fff;
+  display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);gap:36px 50px;padding:20px 36px;overflow-y:auto}
+.card{background:#fff;color:#000;position:relative;display:flex;flex-direction:column;justify-content:space-between;
+  padding:10px 14px;box-shadow:10px 10px 0 rgba(0,0,0,.3);overflow:hidden;cursor:pointer;transition:transform .2s}
+.card:hover{transform:translateY(-4px);outline:3px solid var(--gold)}
+.card img{width:100%;height:110px;object-fit:contain;margin-bottom:6px}
+.card h3{font-size:17px;line-height:1.15;font-weight:700}
+.card .price-tag{font-family:'Marcellus',serif;font-size:17px;font-weight:700;color:#8a5e00;margin-top:6px;display:flex;justify-content:space-between;align-items:center}
+.card .order-badge{background:#111;color:var(--cream);font-size:12px;padding:3px 8px;border-radius:4px}
+.decide{position:absolute;z-index:2;left:50%;bottom:80px;transform:translateX(-50%);
+  font-family:'Marcellus',serif;font-weight:400;font-size:44px;letter-spacing:5px}
+.next{position:absolute;z-index:2;right:16px;bottom:12px;background:#fff;color:#000;border-radius:12px;
+  padding:6px 8px 6px 18px;display:flex;align-items:center;gap:8px;font-family:'Metamorphous',serif;font-size:24px;font-weight:700}
+.next img{width:44px;height:44px;object-fit:contain}
+
+/* ---------- DEDICATED SUB-PAGES ---------- */
+.subpage-wrap{background:transparent;display:grid;gap:24px;padding:0 24px;overflow:visible}
+.cols-2{grid-template-columns:repeat(2,1fr)}
+.cols-1{grid-template-columns:1fr;max-width:860px;margin:0 auto}
+.success{background:transparent;display:grid;gap:24px;padding:0 24px;overflow:visible;grid-template-columns:repeat(3,1fr)}
+
+.panel{background:var(--panel);border:2px solid var(--gold);padding:26px 30px;font-size:18px;line-height:1.45;
+  color:var(--cream);font-family:'Metamorphous',serif}
+.panel h4{text-transform:uppercase;text-decoration:underline;text-align:center;margin-bottom:14px;letter-spacing:1px;font-size:22px}
+.panel p+h4{margin-top:18px}
+.panel .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel ol{padding-left:22px}
+.panel ul{list-style:none;padding-left:6px}
+.panel li{margin-bottom:8px}
+.panel a.action-link{display:inline-block;margin-top:14px;font-weight:700;padding:10px 20px;background:var(--gold);color:#000;border-radius:6px}
+.panel a.action-link:hover{background:var(--cream)}
+
+/* ---------- INSTAGRAM DEDICATED GRID ---------- */
+.ig-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;border-bottom:1px solid rgba(246,239,180,.35);padding-bottom:16px;margin-bottom:18px}
+.ig-profile{display:flex;align-items:center;gap:16px}
+.ig-avatar{width:72px;height:72px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;background:#000}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.ig-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid var(--gold);border-radius:4px}
+
+/* ---------- MAP / LOCATION BOX ---------- */
+.map-frame{width:100%;height:300px;border:2px solid var(--gold);border-radius:6px;margin-top:14px;filter:grayscale(30%) contrast(110%)}
+
+/* ---------- FORMS & MODALS ---------- */
+.garage-form{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.garage-form input,.garage-form select,.garage-form textarea{
+  width:100%;padding:12px 14px;background:rgba(0,0,0,.7);border:1px solid var(--gold);
+  color:#fff;font-family:'Lora',serif;font-size:16px;border-radius:4px
+}
+.garage-form input::placeholder,.garage-form textarea::placeholder{color:#ccc}
+.btn-gold{
+  background:var(--gold);color:#000;border:none;padding:13px 20px;font-family:'Metamorphous',serif;
+  font-size:18px;font-weight:700;cursor:pointer;border-radius:6px;transition:background .2s
+}
+.btn-gold:hover{background:var(--cream)}
+.status-msg{font-size:15px;margin-top:6px;font-family:'Lora',serif}
+
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;
+  justify-content:center;z-index:50;padding:16px
+}
+.modal-backdrop.active{display:flex}
+.modal-box{
+  background:#222;border:2px solid var(--gold);color:var(--cream);width:min(100%,480px);
+  padding:24px;border-radius:8px;position:relative;font-family:'Metamorphous',serif
+}
+.modal-close{
+  position:absolute;top:12px;right:16px;background:none;border:none;color:#fff;
+  font-size:28px;cursor:pointer
+}
+.modal-product-info{display:flex;align-items:center;gap:16px;margin:14px 0;background:rgba(255,255,255,.08);padding:10px;border-radius:6px}
+.modal-product-info img{width:80px;height:80px;object-fit:contain;background:#fff;border-radius:4px;padding:4px}
+
+/* ---------- SIGNATURE BUILDS ---------- */
+.builds{background:transparent;overflow:visible;display:flex;flex-direction:column;align-items:center}
+.builds-title{background:#000;color:var(--cream);font-family:'Almendra SC',serif;font-size:30px;letter-spacing:6px;
+  padding:6px 34px;border-radius:30px;margin-bottom:-18px;position:relative;z-index:2}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,1000px)}
+.mosaic img{width:100%;aspect-ratio:1/.85;object-fit:cover;display:block}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1100px){
+  .hero{height:760px}
+  .hero-text{width:90%;font-size:18px}
+  .hero-title{font-size:38px}
+  .frame{grid-template-columns:repeat(2,1fr);height:auto;position:relative;top:80px;margin:0 16px 220px;gap:24px;padding:16px}
+  .catalog{height:auto;padding-bottom:140px}
+  .cols-2,.success{grid-template-columns:1fr}
+  .mosaic{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .topnav{display:none}
+  .spec-box,.hours-box{display:none}
+  .t-left-1,.t-left-2{left:16px}.t-right-1,.t-right-2{right:16px}
+  .hero-title{top:90px;font-size:30px}
+  .hero-text{top:160px}
+  .ig-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= 1. HOME ================= -->
+<section class="page hero" id="home" data-view="home">
+  <header class="topbar">
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('sidemenu').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="topnav">
+      <a href="#catalog">Catalog</a>
+      <a href="#success">Success</a>
+      <a href="#contacts">Contacts</a>
+      <a href="#about">About Us</a>
+    </nav>
+  </header>
+
+  <aside class="spec-box">
+    <p>Aggressive Style <i>|</i> Pure Power</p>
+    <div style="cursor:default;pointer-events:none;">View Specs <span>&darr;</span></div>
+  </aside>
+
+  <aside class="hours-box">
+    <strong>7/24</strong>
+    <p>Workshop working hours</p>
+  </aside>
+
+  <h1 class="hero-title">Welcome To Our Garage</h1>
+  <p class="hero-text">The list of our features is very large and is updated daily. It is difficult to imagine a modern car without additional equipment.</p>
+
+  <a class="cat-tile gold t-left-1" href="#turbines"><img src="img/products/icon-turbine.png" alt=""><span class="arrow">&rarr;</span><b>Turbines</b></a>
+  <a class="cat-tile grey t-left-2" href="#rims"><img src="img/products/icon-rim.png" alt=""><span class="arrow">&rarr;</span><b>Rims</b></a>
+  <a class="cat-tile gold t-right-1" href="#exhaust"><img src="img/products/icon-exhaust.png" alt=""><span class="arrow">&rarr;</span><b>Exhaust</b></a>
+  <a class="cat-tile grey t-right-2" href="#coilovers"><img src="img/products/icon-coilover.png" alt=""><span class="arrow">&rarr;</span><b>Coilovers</b></a>
+</section>
+
+<!-- Side menu -->
+<aside class="sidemenu" id="sidemenu">
+  <button class="close-side" onclick="document.getElementById('sidemenu').classList.remove('open')">&times;</button>
+  <a href="#contacts">Our location <span>&#9906;</span></a>
+  <a href="#book">Book now</a>
+  <a href="#instagram">We are in IG</a>
+  <a href="#about">About Us</a>
+</aside>
+
+<!-- ================= 2. CATALOG: TURBINES ================= -->
+<section class="page catalog" id="turbines" data-view="turbines" style="background-image:url('img/bg/turbo.jpg')">
+  <a class="back" href="#home">&larr; Back to Home</a>
+  <div class="frame" id="grid-turbines"></div>
+  <h2 class="decide">Decide &amp; Order</h2>
+  <a class="next" href="#catalog/rims">Next Page&raquo; <img src="img/products/icon-rim.png" alt=""></a>
+</section>
+
+<!-- ================= 3. CATALOG: RIMS ================= -->
+<section class="page catalog" id="rims" data-view="rims" style="background-image:url('img/bg/rims.jpg')">
+  <a class="back" href="#home">&larr; Back to Home</a>
+  <div class="frame" id="grid-rims"></div>
+  <h2 class="decide">Decide &amp; Order</h2>
+  <a class="next" href="#catalog/exhaust">Next Page&raquo; <img src="img/products/icon-exhaust.png" alt=""></a>
+</section>
+
+<!-- ================= 4. CATALOG: EXHAUST ================= -->
+<section class="page catalog" id="exhaust" data-view="exhaust" style="background-image:url('img/bg/exh.jpg')">
+  <a class="back" href="#home">&larr; Back to Home</a>
+  <div class="frame" id="grid-exhaust"></div>
+  <h2 class="decide">Decide &amp; Order</h2>
+  <a class="next" href="#catalog/coilovers">Next Page&raquo; <img src="img/products/icon-coilover.png" alt=""></a>
+</section>
+
+<!-- ================= 5. CATALOG: COILOVERS ================= -->
+<section class="page catalog" id="coilovers" data-view="coilovers" style="background-image:url('img/bg/coil.jpg')">
+  <a class="back" href="#home">&larr; Back to Home</a>
+  <div class="frame" id="grid-coilovers"></div>
+  <h2 class="decide">Decide &amp; Order</h2>
+  <a class="next" href="#catalog/turbines">Next Page&raquo; <img src="img/products/icon-turbine.png" alt=""></a>
+</section>
+
+<!-- ================= 6. DEDICATED PAGE: ABOUT US ================= -->
+<section class="page subpage-wrap cols-2" id="about" data-view="about">
+  <a class="backbar" href="#home">&larr; Back to Home</a>
+  <div class="panel">
+    <h4>Brands We Service</h4>
+    <div class="cols">
+      <ol>
+        <li>BMW (M Power Series)</li><li>Mercedes-Benz (AMG)</li><li>Audi (RS &amp; Quattro)</li>
+        <li>Porsche (911 &amp; GT Series)</li><li>Lamborghini</li><li>Ferrari</li><li>McLaren</li>
+        <li>Aston Martin</li><li>Nissan (GT-R &amp; Z Series)</li><li>Toyota (Supra &amp; GR Models)</li>
+      </ol>
+      <ol start="11">
+        <li>Honda (Type-R)</li><li>Subaru (WRX &amp; STI)</li><li>Mitsubishi (Evolution)</li>
+        <li>Volkswagen (R &amp; GTI)</li><li>Dodge (HEMI &amp; Hellcat)</li><li>Ford (Mustang &amp; Shelby)</li>
+        <li>Chevrolet (Corvette)</li><li>Land Rover (SVR)</li><li>Maserati</li><li>Bentley</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h4>About Our Garage</h4>
+    <p>Founded by motorsport engineers and tuning enthusiasts in Baku, Our Garage specializes in bespoke performance upgrades, stage tuning, forged wheel fitment, and custom exhaust fabrication.</p>
+    <h4>Why Choose Us</h4>
+    <ul>
+      <li><b>Certified Parts:</b> 100% authentic Garrett, Vossen, Turismo Forged, Milltek, Scorpion, and BC Racing components.</li>
+      <li><b>Precision Dyno Testing:</b> Every build is calibrated for maximum reliability and street/track balance.</li>
+      <li><b>7/24 Emergency Support:</b> Dedicated pit crew assistance whenever you need it.</li>
+    </ul>
+    <a class="action-link" href="#book">Schedule a Consultation &rarr;</a>
+  </div>
+</section>
+
+<!-- ================= 7. DEDICATED PAGE: CONTACTS & LOCATION ================= -->
+<section class="page subpage-wrap cols-2" id="contacts" data-view="contacts">
+  <a class="backbar" href="#home">&larr; Back to Home</a>
+  <div class="panel">
+    <h4>Our Location</h4>
+    <p><b>Address:</b> 125 Performance Drive, Industrial District, Baku, Azerbaijan</p>
+    <p style="margin-top:8px">Premium garage services, dyno room, and custom tuning consultations available daily.</p>
+    <iframe class="map-frame"
+      src="https://www.openstreetmap.org/export/embed.html?bbox=49.8200%2C40.3700%2C49.9000%2C40.4200&layer=mapnik"
+      loading="lazy" title="Our Garage Baku Location"></iframe>
+  </div>
+
+  <div class="panel">
+    <h4>Contact Details</h4>
+    <ul>
+      <li><b>Direct Phone (24/7):</b> +994 (50) 123 45 67</li>
+      <li><b>Parts Department:</b> +994 (55) 765 43 21</li>
+      <li><b>Official Email:</b> service@ourgarage.com</li>
+      <li><b>Working Hours:</b> 7 Days / 24 Hours</li>
+    </ul>
+    <h4>Quick Inquiry</h4>
+    <p>Need help choosing the right turbo or wheel offset for your chassis? Reach out to our engineers directly or book a bay online.</p>
+    <a class="action-link" href="#book">Go to Booking Form &rarr;</a>
+  </div>
+</section>
+
+<!-- ================= 8. DEDICATED PAGE: BOOK NOW ================= -->
+<section class="page subpage-wrap cols-1" id="book" data-view="book">
+  <a class="backbar" href="#home">&larr; Back to Home</a>
+  <div class="panel">
+    <h4>Book Tuning Consultation</h4>
+    <p style="text-align:center;margin-bottom:10px">Take the first step towards automotive perfection. Fill in your vehicle details below to reserve a workshop bay.</p>
+    <form class="garage-form" id="bookingForm">
+      <input type="text" name="customer_name" placeholder="Your Full Name" required>
+      <input type="tel" name="phone" placeholder="Phone (+994...)" required>
+      <input type="text" name="car_model" placeholder="Car Make & Model (e.g., BMW M3 G80)" required>
+      <select name="service_type" required>
+        <option value="">Select Service Type</option>
+        <option value="Turbo Upgrade">Turbo Upgrade</option>
+        <option value="Exhaust System">Exhaust System</option>
+        <option value="Suspension / Coilovers">Suspension / Coilovers</option>
+        <option value="Rims & Fitment">Rims &amp; Fitment</option>
+        <option value="Full Stage Tuning">Full Stage Tuning</option>
+      </select>
+      <input type="date" name="preferred_date" required>
+      <textarea name="notes" rows="3" placeholder="Describe your build goals or additional notes (optional)"></textarea>
+      <button type="submit" class="btn-gold">Confirm Booking</button>
+      <div class="status-msg" id="bookingStatus"></div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= 9. DEDICATED PAGE: INSTAGRAM ================= -->
+<section class="page subpage-wrap cols-1" id="instagram" data-view="instagram">
+  <a class="backbar" href="#home">&larr; Back to Home</a>
+  <div class="panel">
+    <div class="ig-header">
+      <div class="ig-profile">
+        <img class="ig-avatar" src="img/builds/a.jpg" alt="OurGarage Official">
+        <div>
+          <h4 style="text-align:left;text-decoration:none;margin-bottom:4px">@OurGarage_Official</h4>
+          <p style="font-size:15px;opacity:.9">Baku's Premier Performance &amp; Tuning Hub | 7/24</p>
+        </div>
+      </div>
+      <a class="action-link" style="margin-top:0" href="https://www.instagram.com/" target="_blank" rel="noopener">Open Instagram &nearr;</a>
+    </div>
+
+    <p>"Follow our journey at @OurGarage_Official and stay updated with our latest custom builds, daily workshop highlights, and exclusive behind-the-scenes content from the world of elite automotive tuning."</p>
+
+    <div class="ig-grid">
+      <img src="img/builds/a.jpg" alt="Build A">
+      <img src="img/builds/b.jpg" alt="Build B">
+      <img src="img/builds/c.jpg" alt="Build C">
+      <img src="img/builds/d.jpg" alt="Build D">
+      <img src="img/builds/e.jpg" alt="Build E">
+      <img src="img/builds/f.jpg" alt="Build F">
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10. SUCCESS & SIGNATURE BUILDS ================= -->
+<section class="page success" id="success" data-view="success">
+  <a class="backbar" href="#home">&larr; Back to Home</a>
+  <div class="panel wide">
+    <h4>Engineering Excellence</h4>
+    <p>Focusing on the core pillars of automotive tuning.</p>
+    <ul>
+      <li><b>Power</b> - Top-tier turbos for maximum boost.</li>
+      <li><b>Handling</b> - Coilovers for unmatched cornering.</li>
+      <li><b>Style</b> - Exhausts tuned for the perfect tone.</li>
+    </ul>
+    <h4>Track-Ready Quality</h4>
+    <p>Built for the circuit, ready for the street.</p>
+    <ul>
+      <li><b>Stance</b> - Aggressive look with custom wheels.</li>
+      <li><b>Overhaul</b> - Complete performance components.</li>
+      <li><b>Legal</b> - Track-ready specs, 100% street-legal.</li>
+    </ul>
+  </div>
+
+  <div class="panel wide">
+    <h4>24/7 Tuning Support</h4>
+    <ul>
+      <li><b>Phone (Direct Line):</b> +994 (50) 123 45 67 - available 24/7 for emergency tuning and parts inquiry.</li>
+      <li><b>Email (Official):</b> service@ourgarage.com - drop us your specs, and we'll get back to you within 24 hours.</li>
+      <li><b>Instagram (Social Hub):</b> @OurGarage_Official - follow our latest builds and track days.</li>
+    </ul>
+  </div>
+
+  <div class="panel wide">
+    <h4>Garage Hall of Fame</h4>
+    <ul>
+      <li><b>Exhaust:</b> Voted as the "Most Aggressive Sound" for delivering the industry's most refined and high-performance exhaust notes.</li>
+      <li><b>Appearance:</b> Awarded the "Best in Show" title for flawless visual aesthetics, custom paintwork, and superior body craft.</li>
+      <li><b>Stance:</b> Recognized as the "Fitment King" for achieving the ultimate balance between wheel-to-fender alignment and suspension tuning.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page builds" data-view="success">
+  <h2 class="builds-title">Our Signature Builds</h2>
+  <div class="mosaic">
+    <img src="img/builds/a.jpg" alt=""><img src="img/builds/b.jpg" alt=""><img src="img/builds/c.jpg" alt=""><img src="img/builds/d.jpg" alt="">
+    <img src="img/builds/e.jpg" alt=""><img src="img/builds/f.jpg" alt=""><img src="img/builds/g.jpg" alt=""><img src="img/builds/h.jpg" alt="">
+  </div>
+</section>
+
+<!-- ================= ORDER MODAL ================= -->
+<div class="modal-backdrop" id="orderModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeOrderModal()">&times;</button>
+    <h3>Order Performance Part</h3>
+    <div class="modal-product-info">
+      <img id="modalImg" src="" alt="">
+      <div>
+        <div id="modalTitle" style="font-weight:700;font-size:18px"></div>
+        <div id="modalPrice" style="color:var(--gold);margin-top:4px;font-size:17px"></div>
+      </div>
+    </div>
+    <form class="garage-form" id="orderForm">
+      <input type="hidden" name="product_id" id="modalProductId">
+      <input type="text" name="customer_name" placeholder="Your Full Name" required>
+      <input type="tel" name="phone" placeholder="Phone Number (+994...)" required>
+      <input type="number" name="quantity" value="1" min="1" max="10" placeholder="Quantity" required>
+      <input type="text" name="car_model" placeholder="Your Car Model (for fitment check)" required>
+      <button type="submit" class="btn-gold">Place Order</button>
+      <div class="status-msg" id="orderStatus"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= LOGIC & API INTEGRATION ================= -->
+<script>
+const API_BASE = '/api';
+
+const FALLBACK_PRODUCTS = [
+  // Turbines (img/products/turbo-01.png -> turbo-10.png)
+  {id:1, category:'turbines', name:'G-XRace GXR55-88 0.25" Map Groove', price:2450, image:'img/products/turbo-01.png'},
+  {id:2, category:'turbines', name:'G-Series II G25-585 48mm Turbocharge', price:1950, image:'img/products/turbo-02.png'},
+  {id:3, category:'turbines', name:'G-Series II G25-700 54mm', price:2100, image:'img/products/turbo-03.png'},
+  {id:4, category:'turbines', name:'G-Series II G30-825 58mm', price:2300, image:'img/products/turbo-04.png'},
+  {id:5, category:'turbines', name:'G-Series II G35-990 62mm', price:2600, image:'img/products/turbo-05.png'},
+  {id:6, category:'turbines', name:'G-Series II G40-1000 62mm', price:2900, image:'img/products/turbo-06.png'},
+  {id:7, category:'turbines', name:'G-Series II G42-1325C Compact 71mm', price:3400, image:'img/products/turbo-07.png'},
+  {id:8, category:'turbines', name:'G-Series II G42-1325C Compact 73mm', price:3550, image:'img/products/turbo-08.png'},
+  {id:9, category:'turbines', name:'G-Series II G42-1585 79mm', price:3800, image:'img/products/turbo-09.png'},
+  {id:10, category:'turbines', name:'G-XRace GXR42-72 72.9mm', price:3100, image:'img/products/turbo-10.png'},
+
+  // Rims (img/products/rims-01.png -> rims-10.png)
+  {id:11, category:'rims', name:'Vossen LC3-02 Forged', price:3200, image:'img/products/rims-01.png'},
+  {id:12, category:'rims', name:'827M Alloy Wheels In Gold/Bronze', price:2800, image:'img/products/rims-02.png'},
+  {id:13, category:'rims', name:'829M Alloy Wheels In Matt Black', price:2650, image:'img/products/rims-03.png'},
+  {id:14, category:'rims', name:'Titan 7 T-S5 Forged 5 Spoke Alloy', price:2950, image:'img/products/rims-04.png'},
+  {id:15, category:'rims', name:'Titan 7 T-Series Forged Alloy', price:2900, image:'img/products/rims-05.png'},
+  {id:16, category:'rims', name:'Vossen S21-02 Alloy Wheels', price:3600, image:'img/products/rims-06.png'},
+  {id:17, category:'rims', name:'Genuine 826M Alloy Wheels', price:3100, image:'img/products/rims-07.png'},
+  {id:18, category:'rims', name:'Genuine BMW M Performance', price:3450, image:'img/products/rims-08.png'},
+  {id:19, category:'rims', name:'Genuine 829M Alloy Wheels', price:2750, image:'img/products/rims-09.png'},
+  {id:20, category:'rims', name:'Genuine M Performance 825M', price:3150, image:'img/products/rims-10.png'},
+
+  // Exhaust (img/products/exh-01.png -> exh-10.png)
+  {id:21, category:'exhaust', name:'Scorpion Non-Resonated 3" Cat Back', price:1450, image:'img/products/exh-01.png'},
+  {id:22, category:'exhaust', name:'Scorpion Resonated 3" GPF Back', price:1600, image:'img/products/exh-02.png'},
+  {id:23, category:'exhaust', name:'Milltek Non-Resonated 2.75" Cat', price:1550, image:'img/products/exh-03.png'},
+  {id:24, category:'exhaust', name:'Milltek Non-Resonated 2.5" Cat', price:1400, image:'img/products/exh-04.png'},
+  {id:25, category:'exhaust', name:'Scorpion 3" Cat Back-Valved', price:2100, image:'img/products/exh-05.png'},
+  {id:26, category:'exhaust', name:'Scorpion 2.75" Cat Back-Valved', price:1950, image:'img/products/exh-06.png'},
+  {id:27, category:'exhaust', name:'Scorpion 3.5" Cat Back-Valved', price:2300, image:'img/products/exh-07.png'},
+  {id:28, category:'exhaust', name:'Milltek Resonated 3" Cat-Valved', price:2400, image:'img/products/exh-08.png'},
+  {id:29, category:'exhaust', name:'Milltek Resonated 3" Cat EC-Approved', price:2250, image:'img/products/exh-09.png'},
+  {id:30, category:'exhaust', name:'Scorpion Resonated 3" GPF WithBox', price:1850, image:'img/products/exh-10.png'},
+
+  // Coilovers (img/products/coil-01.png -> coil-10.png)
+  {id:31, category:'coilovers', name:'MeisterR ZetaCRD Coilovers Mazda MX-5', price:1150, image:'img/products/coil-01.png'},
+  {id:32, category:'coilovers', name:'MeisterR ClubRace Coilovers Honda Civic', price:1350, image:'img/products/coil-02.png'},
+  {id:33, category:'coilovers', name:'MeisterR ZetaCRD Coilovers Toyota GR', price:1280, image:'img/products/coil-03.png'},
+  {id:34, category:'coilovers', name:'BC Racing BR-Series Coilovers VW Golf R', price:1250, image:'img/products/coil-04.png'},
+  {id:35, category:'coilovers', name:'BC Racing BR-Series Coilovers Honda S2000', price:1250, image:'img/products/coil-05.png'},
+  {id:36, category:'coilovers', name:'BC Racing BR-Series Coilovers Porsche 911', price:1650, image:'img/products/coil-06.png'},
+  {id:37, category:'coilovers', name:'BC Racing BR-Series Coilovers Mercedes AMG', price:1550, image:'img/products/coil-07.png'},
+  {id:38, category:'coilovers', name:'Dynamic Pro Sport Coilovers Civic EP3', price:1050, image:'img/products/coil-08.png'},
+  {id:39, category:'coilovers', name:'Dynamic Pro Sport Coilovers Suzuki Swift', price:980, image:'img/products/coil-09.png'},
+  {id:40, category:'coilovers', name:'KW Variant 3 Coilovers BMW M3/M4', price:2450, image:'img/products/coil-10.png'}
+];
+
+let allProducts = [];
+
+async function loadProducts() {
+  try {
+    const res = await fetch(`${API_BASE}/products`);
+    if (!res.ok) throw new Error('Backend hələ qoşulmayıb');
+    allProducts = await res.json();
+  } catch (err) {
+    allProducts = FALLBACK_PRODUCTS;
+  }
+  renderAllCatalogs();
+}
+
+function renderAllCatalogs() {
+  const categories = ['turbines', 'rims', 'exhaust', 'coilovers'];
+  categories.forEach(cat => {
+    const grid = document.getElementById(`grid-${cat}`);
+    if (!grid) return;
+    const items = allProducts.filter(p => p.category === cat);
+    grid.innerHTML = items.map(p => {
+      const stock = p.stock !== undefined ? p.stock : 150;
+      const inStock = stock > 0;
+      return `
+      <article class="card" style="${inStock ? '' : 'opacity:0.62;cursor:not-allowed;'}" onclick="${inStock ? `openOrderModal(${p.id})` : ''}">
+        <span style="position:absolute;top:8px;right:8px;font-size:11px;font-weight:700;padding:3px 7px;border-radius:4px;background:${inStock ? '#14532d' : '#7f1d1d'};color:#fff;">
+          ${inStock ? `In Stock: ${stock}` : 'Out of Stock'}
+        </span>
+        <img src="${p.image}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <div class="price-tag">
+          <span>$${p.price}</span>
+          <span class="order-badge" style="${inStock ? '' : 'background:#6b7280;'}">${inStock ? 'Order' : 'Sold Out'}</span>
+        </div>
+      </article>
+    `;}).join('');
+  });
+}
+
+function openOrderModal(productId) {
+  const product = allProducts.find(p => p.id === productId);
+  if (!product || (product.stock !== undefined && product.stock <= 0)) return;
+  const stock = product.stock ?? 150;
+  document.getElementById('modalProductId').value = product.id;
+  document.getElementById('modalImg').src = product.image;
+  document.getElementById('modalTitle').textContent = product.name;
+  document.getElementById('modalPrice').textContent = `$${product.price} (In Stock: ${stock})`;
+  const qtyInput = document.querySelector('#orderForm input[name="quantity"]');
+  if (qtyInput) qtyInput.max = stock;
+  document.getElementById('orderStatus').textContent = '';
+  document.getElementById('orderModal').classList.add('active');
+}
+
+function closeOrderModal() {
+  document.getElementById('orderModal').classList.remove('active');
+}
+
+document.getElementById('orderForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const statusEl = document.getElementById('orderStatus');
+  const formData = Object.fromEntries(new FormData(this).entries());
+  statusEl.style.color = '#f6efb4';
+  statusEl.textContent = 'Sending order...';
+
+  try {
+    const res = await fetch(`${API_BASE}/orders`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(formData)
+    });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.detail || 'Server error');
+    }
+    statusEl.style.color = '#4ade80';
+    statusEl.textContent = 'Order placed successfully! Stock updated.';
+    this.reset();
+    await loadProducts();
+    setTimeout(closeOrderModal, 1500);
+  } catch (err) {
+    statusEl.style.color = '#f87171';
+    statusEl.textContent = err.message || 'Sifariş zamanı xəta baş verdi.';
+  }
+});
+
+document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const statusEl = document.getElementById('bookingStatus');
+  const formData = Object.fromEntries(new FormData(this).entries());
+  statusEl.style.color = '#f6efb4';
+  statusEl.textContent = 'Submitting booking...';
+
+  try {
+    const res = await fetch(`${API_BASE}/bookings`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(formData)
+    });
+    if (!res.ok) throw new Error('Server error');
+    statusEl.style.color = '#4ade80';
+    statusEl.textContent = 'Booking confirmed! We look forward to seeing your car.';
+    this.reset();
+  } catch (err) {
+    statusEl.style.color = '#f87171';
+    statusEl.textContent = 'Backend API (/api/bookings) qoşulmayıb. Server qoşulduqda rezervasiya bazaya yazılacaq.';
+  }
+});
+
+// Səhifə keçidləri:
+// #catalog və #catalog/<kateqoriya> -> Next Page aktiv (catalog-flow)
+// #turbines, #rims, #exhaust, #coilovers -> Next Page gizli
+(function(){
+  var catalogCats = ['turbines', 'rims', 'exhaust', 'coilovers'];
+
+  function parseRoute(){
+    var raw = (location.hash || '#home').replace(/^#/, '');
+    if(!raw || raw === 'home') return { view: 'home', isCatalogFlow: false };
+
+    if(raw === 'catalog'){
+      return { view: 'turbines', isCatalogFlow: true };
+    }
+
+    if(raw.indexOf('catalog/') === 0){
+      var sub = raw.split('/')[1];
+      if(catalogCats.indexOf(sub) !== -1){
+        return { view: sub, isCatalogFlow: true };
+      }
+      return { view: 'turbines', isCatalogFlow: true };
+    }
+
+    if(catalogCats.indexOf(raw) !== -1){
+      return { view: raw, isCatalogFlow: false };
+    }
+
+    return { view: raw, isCatalogFlow: false };
+  }
+
+  function show(){
+    var route = parseRoute();
+    var v = route.view;
+    var els = [].slice.call(document.querySelectorAll('[data-view]'));
+    if(!els.some(function(e){ return e.getAttribute('data-view') === v; })){
+      v = 'home';
+      route.isCatalogFlow = false;
+    }
+    els.forEach(function(e){
+      var matches = e.getAttribute('data-view') === v;
+      e.classList.toggle('off', !matches);
+      if(e.classList.contains('catalog')){
+        e.classList.toggle('catalog-flow', matches && route.isCatalogFlow);
+      }
+    });
+    document.getElementById('sidemenu').classList.remove('open');
+    window.scrollTo(0,0);
+  }
+
+  window.addEventListener('hashchange', show);
+  show();
+  loadProducts();
+})();
+</script>
+
+</body>
+</html>

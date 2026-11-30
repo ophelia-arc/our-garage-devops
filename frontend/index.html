@@ -18,7 +18,7 @@
 }
 html{scroll-behavior:auto}
 .page.off{display:none}
-.catalog:not(.catalog-flow) .next{display:none}
+
 .backbar{grid-column:1/-1;justify-self:start;border:1px solid #111;color:#111;border-radius:10px;padding:10px 18px;font-family:'Metamorphous',serif;font-size:20px;font-weight:700;background:#fff;cursor:pointer}
 .backbar:hover{background:var(--gold);color:#000}
 body{background:#f5f5f5;font-family:'Lora',serif;color:#fff;display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}
@@ -165,9 +165,126 @@ a{color:inherit;text-decoration:none}
   .hero-text{top:160px}
   .ig-grid{grid-template-columns:repeat(2,1fr)}
 }
+
+/* ---------- CART BUTTON & DRAWER ---------- */
+.topnav{align-items:center}
+.nav-cart-btn{background:rgba(0,0,0,.55);border:1.5px solid var(--gold);color:var(--gold);padding:5px 14px;border-radius:8px;
+  font-family:'Metamorphous',serif;font-size:19px;line-height:1.2;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.nav-cart-btn:hover{background:var(--gold);color:#000}
+.cat-cart-btn{position:absolute;top:8px;right:16px;z-index:10;background:rgba(15,17,23,.92);color:var(--gold);
+  border:1.5px solid var(--gold);border-radius:10px;padding:10px 18px;font-family:'Metamorphous',serif;
+  font-size:20px;font-weight:700;cursor:pointer;transition:.2s}
+.cat-cart-btn:hover{background:var(--gold);color:#000}
+
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:990;display:none}
+.cart-overlay.open{display:block}
+.cart-drawer{position:fixed;top:0;right:0;height:100vh;width:min(430px,100vw);background:#12151e;color:#f3f4f6;
+  border-left:2px solid var(--gold);z-index:1000;display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .3s ease}
+.cart-drawer.open{transform:translateX(0)}
+.cart-head{padding:18px 20px;border-bottom:1px solid #2a3040;display:flex;justify-content:space-between;align-items:center}
+.cart-head h3{font-family:'Metamorphous',serif;color:var(--gold);font-size:22px}
+.cart-close{background:none;border:none;color:#fff;font-size:30px;cursor:pointer;line-height:1}
+.cart-items{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.cart-item{background:#1a1f2c;border:1px solid #2d3446;border-radius:8px;padding:10px 12px;display:flex;gap:12px;align-items:center}
+.cart-item img{width:54px;height:54px;object-fit:contain;background:#fff;border-radius:6px;padding:4px}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-info h4{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px;font-family:'Lora',serif}
+.cart-item-info span{color:var(--gold);font-weight:700;font-size:14px}
+.qty-box{display:flex;align-items:center;gap:6px}
+.qty-box button{width:28px;height:28px;border-radius:5px;border:1px solid #4b5563;background:#0f1117;color:#fff;cursor:pointer;font-weight:700}
+.qty-box button:hover{border-color:var(--gold);color:var(--gold)}
+.cart-foot{padding:16px 20px;border-top:1px solid #2a3040;background:#0e1017}
+.cart-total{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin-bottom:12px;color:var(--cream)}
+.cart-form{display:flex;flex-direction:column;gap:8px}
+.cart-form input{background:#181c26;border:1px solid #374151;color:#fff;padding:10px 12px;border-radius:6px;font-size:14px}
+.cart-form input:focus{outline:none;border-color:var(--gold)}
+.cart-submit{background:var(--gold);color:#000;border:none;padding:12px;border-radius:6px;font-family:'Metamorphous',serif;
+  font-size:16px;font-weight:700;cursor:pointer;margin-top:4px}
+.cart-submit:hover{background:var(--cream)}
+#ogToast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#14532d;color:#fff;
+  padding:12px 22px;border-radius:8px;font-weight:700;font-size:15px;z-index:1200;display:none;
+  border:1px solid #4ade80;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+
+/* ---------- MOBILE & TABLET RESPONSIVE ---------- */
+@media (max-width: 1200px){
+  .frame{grid-template-columns:repeat(3,1fr);grid-template-rows:auto}
+  .hero-title{font-size:44px}
+  .hero-text{width:85%;font-size:20px}
+}
+@media (max-width: 900px){
+  body{padding:0;gap:12px}
+  .hero{height:auto;min-height:100vh;padding:16px 14px 36px;display:flex;flex-direction:column;align-items:center;gap:16px}
+  .topbar{position:relative;z-index:15;width:100%;padding:10px 4px;flex-wrap:wrap;gap:10px;justify-content:space-between}
+  .topnav{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:15px;align-items:center}
+  .nav-cart-btn{font-size:14px;padding:4px 10px}
+  .spec-box,.hours-box{position:static;width:100%;max-width:420px;text-align:center}
+  .hero-title{position:static;transform:none;white-space:normal;text-align:center;font-size:34px}
+  .hero-text{position:static;transform:none;width:100%;max-width:540px;font-size:17px}
+  .cat-tile{position:relative !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;
+    width:100%;max-width:420px;height:110px;display:flex;align-items:center;padding:0 20px;gap:16px}
+  .cat-tile .arrow{position:absolute;top:6px;right:14px;color:#111;font-size:32px;line-height:1;pointer-events:none}
+  .cat-tile img{margin-top:0;width:74px;height:74px}
+  .cat-tile b{position:static;font-size:22px}
+  .catalog{height:auto;min-height:100vh;padding:18px 14px 70px}
+  .catalog::before{pointer-events:none}
+  .back,.cat-cart-btn{position:relative;z-index:10;display:inline-flex;align-items:center;margin-bottom:14px;font-size:15px;padding:8px 14px;cursor:pointer}
+  .back{margin-right:12px !important}
+  .cat-cart-btn{margin-left:0 !important}
+  .frame{position:relative;z-index:5;height:auto;grid-template-columns:repeat(2,1fr);gap:16px;padding:14px}
+  .decide{position:relative;z-index:5;left:auto;bottom:auto;transform:none;text-align:center;font-size:28px;margin-top:18px}
+  .next{position:relative;z-index:10;right:auto;bottom:auto;margin:14px auto 0;justify-content:center}
+  .cols-2,.success,.panel .cols{grid-template-columns:1fr}
+  .ig-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width: 520px){
+  .frame{grid-template-columns:1fr}
+  .topnav{font-size:13px;gap:8px 10px}
+}
+
+
+.cat-pagination{position:absolute;right:54px;bottom:22px;z-index:12;display:flex;align-items:center;gap:14px}
+.pag-btn{background:rgba(15,17,23,.92);color:var(--gold);border:1.5px solid var(--gold);border-radius:8px;padding:8px 18px;font-family:'Metamorphous',serif;font-size:20px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.2s}
+.pag-btn:hover{background:var(--gold);color:#000}
+.pag-info{color:var(--cream);font-family:'Metamorphous',serif;font-size:17px}
+@media (max-width:900px){.cat-pagination{position:relative;right:auto;bottom:auto;justify-content:center;margin-top:16px}}
+
+.price-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-weight:700;font-size:17px}
+.order-btn{background:#111;color:#fff;padding:5px 12px;border-radius:6px;font-family:'Metamorphous',serif;font-size:13px;transition:.2s}
+.card:hover .order-btn{background:var(--gold);color:#000}
+
+.catalog:not(.catalog-flow) .next{display:none!important}
+
+.cart-cancel{width:100%;padding:11px;margin-top:6px;background:transparent;color:#f87171;border:1px solid #f87171;border-radius:10px;font-family:'Metamorphous',serif;font-size:15px;cursor:pointer;transition:.2s}
+.cart-cancel:hover{background:#f87171;color:#111}
+
+.cat-pagination{position:fixed;bottom:20px;left:24px;z-index:20;display:flex;align-items:center;gap:12px}
+.cat-pagination .pag-btn{background:#b8860b;color:#111;border:none;padding:9px 18px;border-radius:10px;font-family:'Metamorphous',serif;font-weight:700;cursor:pointer}
+.cat-pagination .pag-info{color:#f6efb4;background:rgba(0,0,0,.75);padding:7px 14px;border-radius:10px;font-weight:700}
 </style>
 </head>
 <body>
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart(false)"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>Your Cart</h3>
+    <button type="button" class="cart-close" onclick="toggleCart(false)">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItemsList"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Total:</span><span id="cartTotal">$0</span></div>
+    <form class="cart-form" id="bulkOrderForm">
+      <input type="text" name="customer_name" placeholder="Your Full Name" required>
+      <input type="tel" name="phone" placeholder="Phone (+994...)" required>
+      <input type="text" name="car_model" placeholder="Car Model (e.g. BMW F30 328i)" required>
+      <button type="submit" class="cart-submit">Confirm Order</button>
+      <button type="button" class="cart-cancel" onclick="cancelCartOrder()">Cancel Order</button>
+      <div id="bulkStatus" style="font-size:13px;text-align:center;min-height:18px;margin-top:4px"></div>
+    </form>
+  </div>
+</aside>
+<div id="ogToast"></div>
+
 
 <!-- ================= 1. HOME ================= -->
 <section class="page hero" id="home" data-view="home">
@@ -180,12 +297,14 @@ a{color:inherit;text-decoration:none}
       <a href="#success">Success</a>
       <a href="#contacts">Contacts</a>
       <a href="#about">About Us</a>
+      
+      <button type="button" class="nav-cart-btn" onclick="toggleCart(true)">Cart (<span class="cart-count-val">0</span>)</button>
     </nav>
   </header>
 
   <aside class="spec-box">
     <p>Aggressive Style <i>|</i> Pure Power</p>
-    <a href="#success">View Specs <span>&darr;</span></a>
+    <div style="cursor:default;pointer-events:none;">View Specs <span>&darr;</span></div>
   </aside>
 
   <aside class="hours-box">
@@ -208,39 +327,50 @@ a{color:inherit;text-decoration:none}
   <a href="#contacts">Our location <span>&#9906;</span></a>
   <a href="#book">Book now</a>
   <a href="#instagram">We are in IG</a>
-  <a href="#about">About Us</a>
 </aside>
 
 <!-- ================= 2. CATALOG: TURBINES ================= -->
 <section class="page catalog" id="turbines" data-view="turbines" style="background-image:url('img/bg/turbo.jpg')">
   <a class="back" href="#home">&larr; Back to Home</a>
+  <button type="button" class="cat-cart-btn" onclick="toggleCart(true)">Cart (<span class="cart-count-val">0</span>)</button>
   <div class="frame" id="grid-turbines"></div>
+  <div class="cat-pagination" id="pag-turbines"></div>
   <h2 class="decide">Decide &amp; Order</h2>
-  <a class="next" href="#catalog/rims">Next Page&raquo; <img src="img/products/icon-rim.png" alt=""></a>
+  
+  <a class="next" href="#rims">Next Page&raquo; <img src="img/products/icon-rim.png" alt=""></a>
 </section>
 
 <!-- ================= 3. CATALOG: RIMS ================= -->
 <section class="page catalog" id="rims" data-view="rims" style="background-image:url('img/bg/rims.jpg')">
   <a class="back" href="#home">&larr; Back to Home</a>
+  <button type="button" class="cat-cart-btn" onclick="toggleCart(true)">Cart (<span class="cart-count-val">0</span>)</button>
   <div class="frame" id="grid-rims"></div>
+  <div class="cat-pagination" id="pag-rims"></div>
   <h2 class="decide">Decide &amp; Order</h2>
-  <a class="next" href="#catalog/exhaust">Next Page&raquo; <img src="img/products/icon-exhaust.png" alt=""></a>
+  
+  <a class="next" href="#exhaust">Next Page&raquo; <img src="img/products/icon-exhaust.png" alt=""></a>
 </section>
 
 <!-- ================= 4. CATALOG: EXHAUST ================= -->
 <section class="page catalog" id="exhaust" data-view="exhaust" style="background-image:url('img/bg/exh.jpg')">
   <a class="back" href="#home">&larr; Back to Home</a>
+  <button type="button" class="cat-cart-btn" onclick="toggleCart(true)">Cart (<span class="cart-count-val">0</span>)</button>
   <div class="frame" id="grid-exhaust"></div>
+  <div class="cat-pagination" id="pag-exhaust"></div>
   <h2 class="decide">Decide &amp; Order</h2>
-  <a class="next" href="#catalog/coilovers">Next Page&raquo; <img src="img/products/icon-coilover.png" alt=""></a>
+  
+  <a class="next" href="#coilovers">Next Page&raquo; <img src="img/products/icon-coilover.png" alt=""></a>
 </section>
 
 <!-- ================= 5. CATALOG: COILOVERS ================= -->
 <section class="page catalog" id="coilovers" data-view="coilovers" style="background-image:url('img/bg/coil.jpg')">
   <a class="back" href="#home">&larr; Back to Home</a>
+  <button type="button" class="cat-cart-btn" onclick="toggleCart(true)">Cart (<span class="cart-count-val">0</span>)</button>
   <div class="frame" id="grid-coilovers"></div>
+  <div class="cat-pagination" id="pag-coilovers"></div>
   <h2 class="decide">Decide &amp; Order</h2>
-  <a class="next" href="#catalog/turbines">Next Page&raquo; <img src="img/products/icon-turbine.png" alt=""></a>
+  
+  <a class="next" href="#turbines">Next Page&raquo; <img src="img/products/icon-turbine.png" alt=""></a>
 </section>
 
 <!-- ================= 6. DEDICATED PAGE: ABOUT US ================= -->
@@ -493,140 +623,152 @@ async function loadProducts() {
   renderAllCatalogs();
 }
 
+const catPages = { turbines: 1, rims: 1, exhaust: 1, coilovers: 1 };
+function changeCatPage(cat, d) { catPages[cat] = (catPages[cat] || 1) + d; renderAllCatalogs(); }
 function renderAllCatalogs() {
-  const categories = ['turbines', 'rims', 'exhaust', 'coilovers'];
-  categories.forEach(cat => {
+  ["turbines", "rims", "exhaust", "coilovers"].forEach(cat => {
     const grid = document.getElementById(`grid-${cat}`);
+    const pag = document.getElementById(`pag-${cat}`);
     if (!grid) return;
-    const items = allProducts.filter(p => p.category === cat);
-    grid.innerHTML = items.map(p => `
-      <article class="card" onclick="openOrderModal(${p.id})">
-        <img src="${p.image}" alt="${p.name}">
-        <h3>${p.name}</h3>
-        <div class="price-tag">
-          <span>$${p.price}</span>
-          <span class="order-badge">Order</span>
-        </div>
-      </article>
-    `).join('');
+    const items = allProducts.filter(p => (p.category || "").replace(/['"]/g, "").trim().toLowerCase() === cat);
+    const totalPages = Math.max(1, Math.ceil(items.length / 10));
+    catPages[cat] = Math.min(Math.max(1, catPages[cat] || 1), totalPages);
+    const pg = catPages[cat];
+    grid.innerHTML = items.slice((pg - 1) * 10, pg * 10).map(p => {
+      const st = p.stock !== undefined ? Number(p.stock) : 150;
+      const ok = st > 0;
+      return `<div class="card" style="${ok ? "" : "opacity:0.6;pointer-events:none;"}" onclick="addToCart(${p.id})"><span style="position:absolute;top:8px;right:8px;background:${ok ? "#14532d" : "#991b1b"};color:#fff;font-size:11px;padding:2px 7px;border-radius:4px;font-weight:700">${ok ? "In Stock: " + st : "Out of Stock"}</span><img src="${p.image}" alt="${p.name}"><h3>${p.name}</h3><div class="price-row"><span>$${Number(p.price).toLocaleString()}</span><span class="order-btn">${ok ? "Order" : "Sold Out"}</span></div></div>`;
+    }).join("");
+    if (pag) {
+      pag.innerHTML = totalPages <= 1 ? "" : (pg > 1 ? `<button type="button" class="pag-btn" onclick="changeCatPage('${cat}',-1)">&larr; Back</button>` : "") + `<span class="pag-info">Page ${pg} / ${totalPages}</span>` + (pg < totalPages ? `<button type="button" class="pag-btn" onclick="changeCatPage('${cat}',1)">Next Page &rarr;</button>` : "");
+    }
   });
 }
 
-function openOrderModal(productId) {
-  const product = allProducts.find(p => p.id === productId);
-  if (!product) return;
-  document.getElementById('modalProductId').value = product.id;
-  document.getElementById('modalImg').src = product.image;
-  document.getElementById('modalTitle').textContent = product.name;
-  document.getElementById('modalPrice').textContent = `$${product.price}`;
-  document.getElementById('orderStatus').textContent = '';
-  document.getElementById('orderModal').classList.add('active');
+function showView(hash) {
+  document.getElementById('sidemenu')?.classList.remove('open');
+  let c = (hash || '#home').replace('#', '').replace('catalog/', '');
+  const cats = ['turbines', 'rims', 'exhaust', 'coilovers'];
+  const inFlow = c === 'catalog' || window._catFlow;
+  if (c === 'catalog') { c = 'turbines'; window._catFlow = true; }
+  else if (!cats.includes(c)) { window._catFlow = false; }
+  const v = ['home', ...cats, 'about', 'contacts', 'book', 'instagram', 'success'];
+  const t = v.includes(c) ? c : 'home';
+  document.querySelectorAll('.page').forEach(s => {
+    s.classList.toggle('off', s.dataset.view !== t);
+    s.classList.toggle('catalog-flow', inFlow && cats.includes(s.dataset.view));
+  });
+  window.scrollTo(0, 0);
 }
-
-function closeOrderModal() {
-  document.getElementById('orderModal').classList.remove('active');
+window.addEventListener('hashchange', () => showView(location.hash));
+showView(location.hash);
+let cart = JSON.parse(localStorage.getItem('og_cart') || '[]');
+function showToast(m) {
+  const t = document.getElementById('ogToast'); if (!t) return;
+  t.textContent = m; t.style.display = 'block';
+  clearTimeout(window._tT); window._tT = setTimeout(() => t.style.display = 'none', 2400);
 }
-
-document.getElementById('orderForm').addEventListener('submit', async function(e) {
-  e.preventDefault();
-  const statusEl = document.getElementById('orderStatus');
-  const formData = Object.fromEntries(new FormData(this).entries());
-  statusEl.style.color = '#f6efb4';
-  statusEl.textContent = 'Sending order...';
-
+function cancelCartOrder(){cart=[];localStorage.removeItem("og_cart");renderCart();document.getElementById("bulkOrderForm")?.reset();const s=document.getElementById("bulkStatus");if(s){s.style.color="#f87171";s.textContent="Order cancelled.";}showToast("Order cancelled");}
+function saveCart() { localStorage.setItem('og_cart', JSON.stringify(cart)); function cancelCartOrder(){if(!cart.length)return;cart=[];saveCart();document.getElementById('bulkOrderForm')?.reset();const s=document.getElementById('bulkStatus');if(s){s.style.color='#f87171';s.textContent='Order cancelled.';}showToast('Order cancelled');}
+renderCart(); }
+function toggleCart(o) {
+  document.getElementById('cartDrawer')?.classList.toggle('open', o);
+  document.getElementById('cartOverlay')?.classList.toggle('open', o);
+  if (o) renderCart();
+}
+function addToCart(id) {
+  const p = allProducts.find(x => Number(x.id) === Number(id)); if (!p) return;
+  const ex = cart.find(c => Number(c.id) === Number(id));
+  if (ex) ex.qty += 1; else cart.push({ id: Number(p.id), name: p.name, price: Number(p.price), image: p.image, qty: 1 });
+  saveCart(); showToast('✓ Added to cart: ' + p.name);
+}
+function updateCartQty(id, d) {
+  const it = cart.find(c => Number(c.id) === Number(id)); if (!it) return;
+  it.qty += d; if (it.qty <= 0) cart = cart.filter(c => Number(c.id) !== Number(id)); saveCart();
+}
+function renderCart() {
+  const l = document.getElementById('cartItemsList'), t = document.getElementById('cartTotal');
+  document.querySelectorAll('.cart-count-val').forEach(e => e.textContent = cart.reduce((s, i) => s + i.qty, 0));
+  if (t) t.textContent = '$' + cart.reduce((s, i) => s + i.price * i.qty, 0).toLocaleString();
+  if (l) l.innerHTML = cart.length ? cart.map(i => `<div class="cart-item"><img src="${i.image}"><div><h4>${i.name}</h4><span>$${(i.price*i.qty).toLocaleString()}</span></div><div class="qty-box"><button type="button" onclick="updateCartQty(${i.id},-1)">-</button><span>${i.qty}</span><button type="button" onclick="updateCartQty(${i.id},1)">+</button></div></div>`).join('') : '<p style="color:#9ca3af;text-align:center;margin-top:30px">Your cart is empty</p>';
+}
+document.getElementById('bookingForm')?.addEventListener('submit', async function(e) {
+  e.preventDefault(); const st = document.getElementById('bookingStatus');
   try {
-    const res = await fetch(`${API_BASE}/orders`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formData)
-    });
-    if (!res.ok) throw new Error('Server error');
-    statusEl.style.color = '#4ade80';
-    statusEl.textContent = 'Order placed successfully! Our team will call you soon.';
-    this.reset();
-    setTimeout(closeOrderModal, 1800);
-  } catch (err) {
-    statusEl.style.color = '#f87171';
-    statusEl.textContent = 'Backend API (/api/orders) qoşulmayıb. Server işə düşdükdə sifariş bazaya yazılacaq.';
-  }
+    const r = await fetch(`${API_BASE}/bookings`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(this).entries())) });
+    if (!r.ok) throw new Error();
+    if (st) { st.style.color = '#4ade80'; st.textContent = '✓ Booking confirmed! We will contact you shortly.'; } this.reset();
+  } catch { if (st) { st.style.color = '#f87171'; st.textContent = 'Error submitting booking.'; } }
 });
-
-document.getElementById('bookingForm').addEventListener('submit', async function(e) {
-  e.preventDefault();
-  const statusEl = document.getElementById('bookingStatus');
-  const formData = Object.fromEntries(new FormData(this).entries());
-  statusEl.style.color = '#f6efb4';
-  statusEl.textContent = 'Submitting booking...';
-
+document.getElementById('bulkOrderForm')?.addEventListener('submit', async function(e) {
+  e.preventDefault(); const st = document.getElementById('bulkStatus'); if (!cart.length) return;
   try {
-    const res = await fetch(`${API_BASE}/bookings`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formData)
-    });
-    if (!res.ok) throw new Error('Server error');
-    statusEl.style.color = '#4ade80';
-    statusEl.textContent = 'Booking confirmed! We look forward to seeing your car.';
-    this.reset();
-  } catch (err) {
-    statusEl.style.color = '#f87171';
-    statusEl.textContent = 'Backend API (/api/bookings) qoşulmayıb. Server qoşulduqda rezervasiya bazaya yazılacaq.';
-  }
+    const fd = Object.fromEntries(new FormData(this).entries());
+    const r = await fetch(`${API_BASE}/orders/bulk`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...fd, items: cart.map(c => ({ product_id: c.id, quantity: c.qty })) }) });
+    if (!r.ok) throw new Error();
+    cart = []; saveCart(); this.reset(); await loadProducts();
+    if (st) { st.style.color = '#4ade80'; st.textContent = '✓ Order confirmed! Thank you.'; } showToast('✓ Order placed successfully!');
+  } catch { if (st) { st.style.color = '#f87171'; st.textContent = 'Order failed.'; } }
 });
-
-// Səhifə keçidləri:
-// #catalog və #catalog/<kateqoriya> -> Next Page aktiv (catalog-flow)
-// #turbines, #rims, #exhaust, #coilovers -> Next Page gizli
+renderCart(); loadProducts();
+</script>
+<!-- ORDER RECEIPT MODAL -->
+<div id="og-receipt-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);backdrop-filter:blur(6px);z-index:99999;align-items:center;justify-content:center;font-family:sans-serif;">
+  <div style="background:#141619;border:1px solid #d4af37;border-radius:14px;max-width:420px;width:90%;padding:28px;color:#f3f4f6;box-shadow:0 20px 50px rgba(0,0,0,0.7);text-align:center;">
+    <div style="width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:rgba(212,175,55,0.15);border:2px solid #d4af37;display:flex;align-items:center;justify-content:center;color:#d4af37;font-size:28px;">✓</div>
+    <h3 style="margin:0 0 6px;color:#d4af37;font-size:21px;letter-spacing:0.5px;">Sifariş Təsdiqləndi!</h3>
+    <p style="margin:0 0 18px;color:#9ca3af;font-size:13px;">OUR GARAGE — Rəsmi Elektron Qəbz</p>
+    <div style="background:#0d0e11;border:1px dashed #374151;border-radius:10px;padding:14px;text-align:left;font-size:13px;line-height:1.8;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;"><span style="color:#9ca3af;">Sifariş № (Order ID):</span><strong id="og-rec-id" style="color:#d4af37;">#OG-0000</strong></div>
+      <div style="display:flex;justify-content:space-between;"><span style="color:#9ca3af;">Tarix:</span><span id="og-rec-date"></span></div>
+      <div style="display:flex;justify-content:space-between;"><span style="color:#9ca3af;">Status:</span><span style="color:#10b981;font-weight:600;">Qəbul edildi</span></div>
+      <hr style="border:0;border-top:1px solid #1f2937;margin:8px 0;">
+      <div id="og-rec-details" style="color:#d1d5db;font-size:12px;">Sifarişiniz uğurla qeydə alındı və icraya göndərildi.</div>
+    </div>
+    <button onclick="document.getElementById('og-receipt-modal').style.display='none'" style="width:100%;padding:11px;background:#d4af37;color:#111;font-weight:700;border:none;border-radius:8px;cursor:pointer;font-size:14px;">Bağla</button>
+  </div>
+</div>
+<script>
 (function(){
-  var catalogCats = ['turbines', 'rims', 'exhaust', 'coilovers'];
-
-  function parseRoute(){
-    var raw = (location.hash || '#home').replace(/^#/, '');
-    if(!raw || raw === 'home') return { view: 'home', isCatalogFlow: false };
-
-    if(raw === 'catalog'){
-      return { view: 'turbines', isCatalogFlow: true };
+  const origAlert = window.alert;
+  window.alert = function(msg){
+    const text = String(msg || "");
+    if(/sifariş|order|təsdiq|ugurla|uğurla|success|qəbul/i.test(text)){
+      const id = "#OG-" + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById("og-rec-id").textContent = id;
+      document.getElementById("og-rec-date").textContent = new Date().toLocaleString("az-AZ", {dateStyle:"short", timeStyle:"short"});
+      if(text.length > 3) document.getElementById("og-rec-details").textContent = text;
+      document.getElementById("og-receipt-modal").style.display = "flex";
+    } else {
+      origAlert.call(window, msg);
     }
-
-    if(raw.indexOf('catalog/') === 0){
-      var sub = raw.split('/')[1];
-      if(catalogCats.indexOf(sub) !== -1){
-        return { view: sub, isCatalogFlow: true };
-      }
-      return { view: 'turbines', isCatalogFlow: true };
-    }
-
-    if(catalogCats.indexOf(raw) !== -1){
-      return { view: raw, isCatalogFlow: false };
-    }
-
-    return { view: raw, isCatalogFlow: false };
-  }
-
-  function show(){
-    var route = parseRoute();
-    var v = route.view;
-    var els = [].slice.call(document.querySelectorAll('[data-view]'));
-    if(!els.some(function(e){ return e.getAttribute('data-view') === v; })){
-      v = 'home';
-      route.isCatalogFlow = false;
-    }
-    els.forEach(function(e){
-      var matches = e.getAttribute('data-view') === v;
-      e.classList.toggle('off', !matches);
-      if(e.classList.contains('catalog')){
-        e.classList.toggle('catalog-flow', matches && route.isCatalogFlow);
-      }
-    });
-    document.getElementById('sidemenu').classList.remove('open');
-    window.scrollTo(0,0);
-  }
-
-  window.addEventListener('hashchange', show);
-  show();
-  loadProducts();
+  };
 })();
 </script>
 
-</body>
-</html>
+<!-- ORDERRECEIPT -->
+<div id="og-rec" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:99999;align-items:center;justify-content:center;font-family:sans-serif;">
+  <div style="background:#141619;border:1px solid #d4af37;border-radius:12px;padding:24px;width:380px;color:#fff;text-align:center;">
+    <h3 style="color:#d4af37;margin:0 0 8px;">Order Confirmed!</h3>
+    <p style="font-size:13px;color:#aaa;margin:0 0 16px;">OUR GARAGE Electronic Receipt</p>
+    <div style="background:#0d0e11;padding:12px;border-radius:8px;text-align:left;font-size:13px;line-height:1.8;margin-bottom:16px;">
+      <div>Order ID: <b id="og-id" style="color:#d4af37;"></b></div>
+      <div>Date: <span id="og-dt"></span></div>
+      <div>Status: <b style="color:#10b981;">Confirmed</b></div>
+    </div>
+    <button onclick="document.getElementById('og-rec').style.display='none'" style="width:100%;padding:10px;background:#d4af37;color:#000;border:none;border-radius:6px;font-weight:bold;cursor:pointer;">Close</button>
+  </div>
+</div>
+<script>
+(function(){
+  let t = 0;
+  new MutationObserver(() => {
+    if(document.body.innerText.includes("Order confirmed!") && Date.now() - t > 2000){
+      t = Date.now();
+      document.getElementById("og-id").textContent = "#OG-" + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById("og-dt").textContent = new Date().toLocaleString();
+      document.getElementById("og-rec").style.display = "flex";
+    }
+  }).observe(document.body, {childList:true, subtree:true, characterData:true});
+})();
+</script></body></html>

@@ -1,0 +1,126 @@
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+from typing import Optional
+import psycopg2
+from psycopg2.extras import RealDictCursor
+import os
+
+app = FastAPI(title="Our Garage API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+DB_HOST = os.getenv("DB_HOST", "100.88.48.28")
+DB_NAME = os.getenv("DB_NAME", "avto_tuning")
+DB_USER = os.getenv("DB_USER", "tuning_user")
+DB_PASS = os.getenv("DB_PASS", "GucluSifre123")
+
+def get_db():
+    return psycopg2.connect(
+        host=DB_HOST, database=DB_NAME, user=DB_USER, password=DB_PASS, cursor_factory=RealDictCursor
+    )
+
+class OrderCreate(BaseModel):
+    product_id: Optional[int] = None
+    item: Optional[str] = None
+    customer_name: str
+    phone: str
+    quantity: int = 1
+    car_model: str = "Qeyd olunmayıb"
+
+class BookingCreate(BaseModel):
+    customer_name: str
+    phone: str
+    car_model: str
+    service_type: str
+    preferred_date: str
+    notes: Optional[str] = ""
+
+@app.get("/api/health")
+def health():
+    conn = get_db()
+    conn.close()
+    return {"status": "ok", "database": "connected"}
+
+@app.get("/api/products")
+def list_products():
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute("SELECT id, category, name, price::float, image, stock FROM products ORDER BY id;")
+    rows = cur.fetchall()
+    cur.close()
+    conn.close()
+    return rows
+
+@app.post("/api/orders")
+def create_order(order: OrderCreate):
+    conn = get_db()
+    cur = conn.cursor()
+    if order.product_id is not None:
+        cur.execute("SELECT stock, name FROM products WHERE id = %s FOR UPDATE;", (order.product_id,))
+        prod = cur.fetchone()
+        if not prod:
+            cur.close()
+            conn.close()
+            raise HTTPException(status_code=404, detail="Məhsul tapılmadı")
+        if prod["stock"] < order.quantity:
+            cur.close()
+            conn.close()
+            raise HTTPException(status_code=400, detail=f"Anbarda kifayət qədər məhsul yoxdur (Qalıq: {prod['stock']})")
+        cur.execute("UPDATE products SET stock = stock - %s WHERE id = %s;", (order.quantity, order.product_id))
+
+    cur.execute(
+        """INSERT INTO orders (product_id, product_name, customer_name, phone, quantity, car_model)
+           VALUES (%s, %s, %s, %s, %s, %s) RETURNING *;""",
+        (order.product_id, order.item, order.customer_name, order.phone, order.quantity, order.car_model)
+    )
+    new_order = cur.fetchone()
+    conn.commit()
+    cur.close()
+    conn.close()
+    return new_order
+
+@app.get("/api/orders")
+def list_orders():
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT o.*, COALESCE(p.name, o.product_name) AS final_product_name, p.price::float, p.stock AS remaining_stock
+        FROM orders o LEFT JOIN products p ON o.product_id = p.id
+        ORDER BY o.id DESC;
+    """)
+    rows = cur.fetchall()
+    cur.close()
+    conn.close()
+    return rows
+
+@app.post("/api/bookings")
+def create_booking(booking: BookingCreate):
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute(
+        """INSERT INTO bookings (customer_name, phone, car_model, service_type, preferred_date, notes)
+           VALUES (%s, %s, %s, %s, %s, %s) RETURNING *;""",
+        (booking.customer_name, booking.phone, booking.car_model, booking.service_type, booking.preferred_date, booking.notes)
+    )
+    new_booking = cur.fetchone()
+    conn.commit()
+    cur.close()
+    conn.close()
+    return new_booking
+
+@app.get("/api/bookings")
+def list_bookings():
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute("SELECT * FROM bookings ORDER BY id DESC;")
+    rows = cur.fetchall()
+    cur.close()
+    conn.close()
+    return rows
