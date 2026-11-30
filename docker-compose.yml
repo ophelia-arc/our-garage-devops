@@ -1,0 +1,25 @@
+services:
+  backend:
+    build: ./backend
+    container_name: tuning-api
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_HOST=192.168.100.20
+      - DB_NAME=avto_tuning
+      - DB_USER=tuning_user
+      - DB_PASS=GucluSifre123
+    volumes:
+      - ./logs:/app/logs
+
+  frontend:
+    build: ./frontend
+    container_name: tuning-proxy
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
